@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>和食百味｜日本經典美食歷史與名店圖鑑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #FAF7F2;
+      --card-bg: #FFFFFF;
+      --text-main: #2B2623;
+      --text-muted: #6E655F;
+      --accent-red: #B93B2B;
+      --accent-gold: #C59B5F;
+      --accent-green: #3A6B4C;
+      --border-color: #E8E0D5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.75;
+    }
+
+    /* 圖片匯入工具列 (匯出成品後會自動隱藏) */
+    .setup-bar {
+      background: #FFFDF8;
+      border-bottom: 2px solid var(--accent-gold);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .setup-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .setup-info { font-size: 0.95rem; }
+    .setup-info strong { color: var(--accent-red); }
+
+    .export-btn {
+      background-color: #2E6F40;
+      color: #FFFFFF;
+      border: none;
+      padding: 0.65rem 1.4rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .export-btn:hover {
+      background-color: #235731;
+      transform: translateY(-1px);
+    }
+
+    /* 頁首 Hero 區塊 */
+    header {
+      background: linear-gradient(135deg, #2C2523 0%, #4A3731 100%);
+      color: #FAF7F2;
+      text-align: center;
+      padding: 4rem 1.5rem 3.2rem;
+      border-bottom: 4px solid var(--accent-red);
+    }
+
+    .header-subtitle {
+      font-size: 0.95rem;
+      letter-spacing: 0.3em;
+      color: var(--accent-gold);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    header h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+    }
+
+    header p {
+      max-width: 660px;
+      margin: 0 auto;
+      color: #E2D9D0;
+      font-size: 1.05rem;
+    }
+
+    /* 分類導覽列 */
+    .filter-nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 2rem 1rem 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .filter-btn {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.6rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    .filter-btn.active {
+      background-color: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(185, 59, 43, 0.25);
+    }
+
+    /* 美食卡片網格 */
+    main {
+      max-width: 1200px;
+      margin: 1.5rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 2rem;
+    }
+
+    .food-card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 6px 20px rgba(43, 38, 35, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.2s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .food-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 28px rgba(43, 38, 35, 0.12);
+    }
+
+    .food-card.drag-over {
+      border: 2px dashed var(--accent-red);
+      background-color: #FFF5F3;
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: #EFEAE2;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+      display: block;
+    }
+
+    .food-card:hover .card-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .upload-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.2rem;
+      background: #F4EFE6;
+      border-bottom: 1px dashed #D0C5B6;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .upload-placeholder:hover { background: #ECE4D7; }
+    .upload-icon { font-size: 2rem; margin-bottom: 0.4rem; }
+
+    .upload-hint {
+      font-size: 0.85rem;
+      color: var(--accent-red);
+      font-weight: 700;
+      margin-top: 0.35rem;
+    }
+
+    .change-img-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #2B2623;
+      border: 1px solid #DDD;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 3;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .change-img-btn:hover {
+      background: var(--accent-red);
+      color: #FFFFFF;
+      border-color: var(--accent-red);
+    }
+
+    .category-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(43, 38, 35, 0.78);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      font-size: 0.78rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 1.4rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .jp-name {
+      font-size: 0.85rem;
+      color: var(--accent-red);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.2rem;
+    }
+
+    .card-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.65rem;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .card-footer-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-color);
+      font-size: 0.86rem;
+    }
+
+    .card-more {
+      color: var(--accent-red);
+      font-weight: 700;
+    }
+
+    .card-shop-preview {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    /* 彈跳詳細視窗 Modal (支援內部捲動) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 20, 18, 0.74);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1.25rem;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: #FFFFFF;
+      max-width: 740px;
+      width: 100%;
+      max-height: 90vh;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+      animation: fadeInScale 0.25s ease;
+    }
+
+    .modal-scroll {
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      color: #2B2623;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.22);
+      z-index: 5;
+    }
+
+    .modal-close:hover {
+      background: var(--accent-red);
+      color: #FFFFFF;
+    }
+
+    .modal-img {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      display: block;
+      background: #EFEAE2;
+    }
+
+    .modal-content { padding: 1.8rem; }
+
+    .modal-content h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .modal-section {
+      margin-top: 1.35rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: 10px;
+    }
+
+    .modal-section-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .section-history {
+      background: #F9F5EE;
+      border-left: 4px solid var(--accent-red);
+    }
+
+    .section-history .modal-section-title { color: var(--accent-red); }
+
+    .section-restaurants {
+      background: #F4F7F4;
+      border-left: 4px solid var(--accent-green);
+    }
+
+    .section-restaurants .modal-section-title { color: var(--accent-green); }
+
+    .restaurant-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .restaurant-item {
+      background: #FFFFFF;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid #E2EAE3;
+    }
+
+    .restaurant-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .restaurant-name {
+      font-weight: 700;
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+
+    .restaurant-area {
+      font-size: 0.76rem;
+      background: #E8F0E9;
+      color: #2B5439;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .restaurant-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .modal-tip {
+      margin-top: 1.35rem;
+      padding: 1rem 1.2rem;
+      background: #FAF5EE;
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.2rem 1rem;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="setup-bar" id="setupBar">
+    <div class="setup-inner">
+      <div class="setup-info">
+        📌 <strong>圖片裝填模式：</strong>請點擊或拖曳您的圖片到下方對應的卡片（目前完成：<strong id="progressCount">0</strong> / 13 張）
+      </div>
+      <button class="export-btn" id="exportBtn">💾 下載已打包圖片的完整網頁 (index.html)</button>
+    </div>
+  </div>
+
+  <header>
+    <span class="header-subtitle">JAPANESE GASTRONOMY & HERITAGE</span>
+    <h1>和食百味・日本經典美食圖鑑</h1>
+    <p>從平安時代流傳千年的神社點心、江戶街頭的職人料理到現代排隊名店，帶您深入十三道日本經典美味的歷史故事與必訪老舖。</p>
+  </header>
+
+  <nav class="filter-nav" aria-label="美食分類">
+    <button class="filter-btn active" data-filter="all">全部美食 (13)</button>
+    <button class="filter-btn" data-filter="main">主食與麵類</button>
+    <button class="filter-btn" data-filter="grill">燒烤、炸物與鍋物</button>
+    <button class="filter-btn" data-filter="dessert">和菓子與甜點</button>
+  </nav>
+
+  <main>
+    <div class="food-grid" id="foodGrid"></div>
+  </main>
+
+  <div class="modal-overlay" id="foodModal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose" aria-label="關閉視窗">&times;</button>
+      <div class="modal-scroll">
+        <img src="" alt="" class="modal-img" id="modalImg">
+        <div class="modal-content">
+          <div class="jp-name" id="modalJp"></div>
+          <h2 id="modalTitle"></h2>
+          <p id="modalDesc"></p>
+
+          <div class="modal-section section-history">
+            <div class="modal-section-title">📜 日本歷史與文化事蹟</div>
+            <p id="modalHistory"></p>
+          </div>
+
+          <div class="modal-section section-restaurants">
+            <div class="modal-section-title">🏮 在地有名餐廳推薦</div>
+            <ul class="restaurant-list" id="modalRestaurants"></ul>
+          </div>
+
+          <div class="modal-tip" id="modalTip"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>和食百味｜日本經典美食歷史與名店圖鑑</p>
+  </footer>
+
+  <!-- 打包後的圖片資料會自動寫入這裡 -->
+  <script id="embedded-images-script">
+    window.IS_EXPORTED = false;
+    window.EMBEDDED_IMAGES = {};
+  </script>
+
+  <script id="main-script">
+    const foods = [
+      {
+        id: 1,
+        imgHint: "鐵網上 4 塊微焦的白色烤麻糬",
+        category: "dessert",
+        categoryLabel: "和菓子與甜點",
+        jpName: "焼き餅 / あぶり餅 (Yaki-mochi)",
+        title: "日式烤麻糬",
+        desc: "將厚實的切餅（年糕）放在炭火鐵網上烘烤，表面烤至微焦金黃、膨脹酥脆，內部卻依然保有軟糯牽絲的口感。",
+        history: "麻糬在日本自古即為神祭供品與武士行軍的攜帶乾糧。其中「炙烤麻糬（あぶり餅）」更被視為日本最古老的和菓子之一：西元 994 年平安時代京都爆發嚴重瘟疫，人們於今宮神社舉行鎮疫儀式並供奉竹串麻糬；信眾將供品烤熟分食以祈求除病消災，後來在神社參道前演變為傳承千年的名物茶點。",
+        restaurants: [
+          {
+            name: "一文字屋和輔（一和）",
+            area: "京都・今宮神社東門旁",
+            note: "西元 1000 年（長保 2 年）創業，至今傳承廿五代，是日本公認現存最古老的飲食店，專賣炭烤白味噌黃豆粉烤麻糬。"
+          },
+          {
+            name: "本家 根元 かざりや（Kazariya）",
+            area: "京都・今宮神社東門旁",
+            note: "創業逾 400 年的江戶老舖，與「一和」隔著參道對望，各自擁有死忠京都老饕支持。"
+          }
+        ],
+        tip: "美味吃法：淋上甜鹹醬油包覆海苔做成「磯邊燒」，或是沾上黃豆粉、白味噌醬與黑糖蜜享用都很道地。"
+      },
+      {
+        id: 2,
+        imgHint: "綠色竹林與竹筒水流中的流水素麵",
+        category: "main",
+        categoryLabel: "主食與麵類",
+        jpName: "流しそうめん (Nagashi Somen)",
+        title: "流水素麵",
+        desc: "日本夏季最具代表性的清涼體驗！將煮熟冰鎮的細白素麵放入劈半的竹筒水道中，讓麵條隨著冰涼山泉水滑落，邊夾取邊吃。",
+        history: "流水素麵並非古已有之，而是誕生於 1955 年（昭和 30 年）的宮崎縣高千穗峽。當時山村尚未普及冰箱，農忙村民夏季會把煮好的素麵倒入岩壁冷泉中降溫食用。當地食堂「千穗之家」創辦人佐藤光義見狀靈機一動，改用剖半竹筒引進峽谷清泉流放素麵，意外爆紅並流傳至京都貴船等地，成為日本夏天的代表風物詩。",
+        restaurants: [
+          {
+            name: "千穗之家（千穂の家）元祖流水素麵",
+            area: "宮崎縣・高千穗峽",
+            note: "1955 年創業的流水素麵發源始祖店，直接引進真名井瀑布旁的清澈山泉水，還可搭配烤鹽山女魚。"
+          },
+          {
+            name: "京都貴船 料理旅館 ひろ文（Hirobun）",
+            area: "京都・貴船川",
+            note: "每年 5 月至 9 月限定營業，讓客人在潺潺溪水上的「川床」享受消暑流水素麵，最後還會流出粉紅梅子麵作為結束暗號。"
+          }
+        ],
+        tip: "美味吃法：夾起滑落的素麵後，沾取加入蔥花、薑泥或山葵的日式柴魚醬油露，冰爽滑順又充滿趣味。"
+      },
+      {
+        id: 3,
+        imgHint: "木盤上擺著 6 支烤雞肉串與雞肉丸",
+        category: "grill",
+        categoryLabel: "燒烤、炸物與鍋物",
+        jpName: "焼き鳥 (Yakitori)",
+        title: "日式炭火串燒",
+        desc: "居酒屋靈魂料理！將雞腿肉、大蔥（蔥段雞肉串）、雞皮、雞胗與雞肉丸（Tsukune）等不同部位串起，以炭火高溫直烤鎖住肉汁。",
+        history: "江戶時代食譜已有烤野鳥串的記載，但因古代禁肉令，當時多屬貴族或暗地品嚐的珍饈。明治維新開放肉食後，大眾燒鳥攤才開始出現；大正時期東京京橋老店「伊勢廣」更開創了燒鳥套餐文化。二戰後隨著平價肉雞（Broiler）引進與車站旁「赤提燈」屋台興起，正式成為日本上班族下班後的國民美食。",
+        restaurants: [
+          {
+            name: "京橋 伊勢廣 本店",
+            area: "東京・京橋（東京車站附近）",
+            note: "1921 年（大正 10 年）創業的百年老店，以備長炭直烤聞名，更是日本首創「燒鳥套餐」與雞肉蔥捲、純雞肉丸（つくね）的名門。"
+          },
+          {
+            name: "鳥しき（Torishiki）",
+            area: "東京・目黑",
+            note: "代表日本最高峰職人技藝的燒鳥殿堂，秉持「一串一生」精神，極度精準的近火強烤深受國際美食家推崇。"
+          }
+        ],
+        tip: "美味吃法：通常分為「鹽烤（塩）」凸顯原味，以及刷上秘製濃郁醬汁的「醬燒（タレ）」，搭配七味粉與生啤酒最對味。"
+      },
+      {
+        id: 4,
+        imgHint: "深藍盤上切開露出紅豆餡的銅鑼燒",
+        category: "dessert",
+        categoryLabel: "和菓子與甜點",
+        jpName: "どら焼き (Dorayaki)",
+        title: "銅鑼燒",
+        desc: "兩片外型圓潤如銅鑼、帶有些許蜂蜜焦香的鬆軟煎餅，中間夾入飽滿綿密的北海道紅豆泥內餡，是日本國民級的經典點心。",
+        history: "傳說平安時代末期，武士武藏坊弁慶負傷獲民家照料，離去時留下軍用「銅鑼」作謝禮，該戶人家便用銅鑼煎餅包甜餡作為點心，成為名稱由來。不過當時只用單片折疊，直到 1913～1914 年（大正初期），東京上野「兔屋」初代店主谷口喜作參考西洋鬆餅，才發明出今日「兩片夾心」的現代銅鑼燒。",
+        restaurants: [
+          {
+            name: "上野 兔屋（うさぎや）",
+            area: "東京・上野御徒町",
+            note: "1913 年創業，現代銅鑼燒的元祖名店（東京三大銅鑼燒之一），餅皮揉入紫雲英蜂蜜，與十勝紅豆餡堪稱黃金比例。"
+          },
+          {
+            name: "淺草 龜十（亀十）",
+            area: "東京・淺草雷門對面",
+            note: "創業於大正末期，同樣名列東京三大銅鑼燒，餅皮厚實鬆軟宛如戚風蛋糕並帶有虎紋烤痕，每天開店前即大排長龍。"
+          },
+          {
+            name: "黑松本舖 草月",
+            area: "東京・東十條",
+            note: "1930 年創業的東京三大銅鑼燒之一，招牌「黑松」在餅皮加入黑糖與蜂蜜，風味濃郁迷人。"
+          }
+        ],
+        tip: "美味吃法：微甜而不膩的紅豆餡最適合搭配熱煎茶或無糖抹茶，能平衡甜味並襯托出餅皮蛋香。"
+      },
+      {
+        id: 5,
+        imgHint: "紅底白盤上 3 串粉白綠三色糰子",
+        category: "dessert",
+        categoryLabel: "和菓子與甜點",
+        jpName: "花見団子 (Hanami Dango)",
+        title: "三色花見糰子",
+        desc: "由粉紅、純白、抹茶綠三種顏色的糯米糰子串成，象徵春天櫻花的綻放、殘雪與新綠，是日本春季賞櫻必備的傳統和菓子。",
+        history: "串糰子原是祭祀神佛的供品，到了 1598 年戰國梟雄豐臣秀吉在京都醍醐寺舉辦空前盛大的「醍醐花見（賞櫻大會）」後，賞櫻配茶點成為風尚。江戶時代賞櫻普及到庶民階層，更誕生了「花より団子（比起賞花更想要吃糰子）」的諺語，紅、白、綠三色也分別代表春櫻、冬雪與夏葉（另有桃、春、新芽之意）。",
+        restaurants: [
+          {
+            name: "羽二重團子 本店",
+            area: "東京・日暮里",
+            note: "1819 年（文政 2 年）創業，連日本大文豪夏目漱石與正岡子規都是忠實常客，糰子細緻柔軟得像高級絲綢「羽二重」。"
+          },
+          {
+            name: "茂助糰子（茂助だんご）",
+            area: "東京・豐洲市場（原築地）",
+            note: "1898 年創業的老字號，1990 年代風靡全日本的國民童謠《糰子三兄弟》據說正是以該店為靈感原型。"
+          },
+          {
+            name: "京都 梅園／藤菜美",
+            area: "京都・河原町／清水寺三年坂",
+            note: "深受在地人喜愛的京都甘味處，能坐在古色古香的町家裡享用現烤醬油糰子、三色糰子與宇治抹茶。"
+          }
+        ],
+        tip: "美味吃法：一般會從最上方的粉紅色（櫻花）依序往下吃到綠色（新綠），口感 Q 彈帶有淡雅米香。"
+      },
+      {
+        id: 6,
+        imgHint: "紅黑漆器方盒裝的蒲燒鰻魚飯",
+        category: "main",
+        categoryLabel: "主食與麵類",
+        jpName: "うな重 (Unaju)",
+        title: "蒲燒鰻魚飯",
+        desc: "盛裝在精緻漆器重箱中的奢華料理。將新鮮鰻魚剖半後反覆沾取濃郁蒲燒醬汁炭烤至表面微焦油亮，鋪在吸飽醬汁的熱白飯上。",
+        history: "早在奈良時代《萬葉集》便記載吃鰻魚能消除夏季消瘦。江戶時代醬油與味醂普及後，人們將鰻魚串烤，因早期整段串起的外型酷似植物「香蒲」花穗而得名「蒲燒」。當時天才學者平賀源內還替苦於夏天淡季的鰻魚店寫下「本日土用丑日」海報促銷大紅，造就了日本盛夏必吃鰻魚進補的傳統。關東採「背開、先蒸後烤」口感鬆軟；關西採「腹開、直火炭烤」表皮酥脆。",
+        restaurants: [
+          {
+            name: "五代目 野田岩 麻布飯倉本店",
+            area: "東京・東麻布",
+            note: "1800 年（寬政 12 年）創業的關東風鰻魚飯聖殿，傳承五代的老舖，當家金本兼次郎被尊稱為日本「鰻魚之神」。"
+          },
+          {
+            name: "尾花（うなぎ尾花）",
+            area: "東京・南千住",
+            note: "創業於 1868 年，與野田岩齊名（「東之尾花、西之野田岩」），堅持點單後才現殺現蒸現烤，鬆軟入口即化。"
+          },
+          {
+            name: "あつた蓬萊軒 本店",
+            area: "愛知縣・名古屋熱田神宮旁",
+            note: "1873 年（明治 6 年）創業，名古屋名物「鰻魚飯三吃（ひつまぶし）」的創始名店，關西風焦香炭烤最具代表性。"
+          }
+        ],
+        tip: "美味吃法：可撒上一點「山椒粉」提香解膩，並搭配清爽的鰻肝湯與醃漬小菜一同享用。"
+      },
+      {
+        id: 7,
+        imgHint: "白盤上的金黃炸豬排與高麗菜絲",
+        category: "grill",
+        categoryLabel: "燒烤、炸物與鍋物",
+        jpName: "とんかつ (Tonkatsu)",
+        title: "日式炸豬排",
+        desc: "嚴選厚切豬里肌或腰內肉，裹上蓬鬆麵包粉油炸至金黃酥脆，切開後肉汁豐富軟嫩，一旁必搭配大量細切高麗菜絲。",
+        history: "前身為明治維新引進的西洋煎肉排（Côtelette）。1899 年東京銀座洋食屋「煉瓦亭」主廚山本音次郎，靈機一動改用天婦羅「深油炸」手法並配上爽口生高麗菜絲，大受歡迎；1905 年上野「ぽん多本家」更進一步改用厚切豬排低溫慢炸、且預先切塊方便用筷子搭配白飯與味噌湯食用，正式確立和製洋食「Tonkatsu」的地位。",
+        restaurants: [
+          {
+            name: "銀座 煉瓦亭",
+            area: "東京・銀座",
+            note: "1895 年創業（1899 年推出元祖炸豬排），公認為日式炸豬排與蛋包飯的發源地，百年來保留最初的洋食風貌。"
+          },
+          {
+            name: "ぽん多本家（Ponta Honke）",
+            area: "東京・上野御徒町",
+            note: "1905 年（明治 38 年）由曾任宮內廳御廚的創辦人設立，以極細心去筋修油、低溫豬油慢炸出的淡雅金黃豬排聞名。"
+          }
+        ],
+        tip: "美味吃法：將白芝麻磨碎後拌入微酸甜的豬排醬，再沾取炸豬排與高麗菜絲，或簡單灑上岩鹽品味肉甜。"
+      },
+      {
+        id: 8,
+        imgHint: "黑框竹簾上的冷蕎麥麵與紅葉裝飾",
+        category: "main",
+        categoryLabel: "主食與麵類",
+        jpName: "ざるそば (Zaru Soba)",
+        title: "竹簾冷蕎麥麵",
+        desc: "將煮熟後立刻以冷水沖洗緊緻的蕎麥麵，盛放在透氣的竹簾盤上，上方點綴細海苔絲，保留了蕎麥獨特的清香與彈牙咬勁。",
+        history: "日本古人原本將蕎麥磨粉蒸成糕餅食用，直到 17 世紀江戶時代才發展出加入兩成小麥粉黏合的「二八蕎麥麵」，並成為江戶職人快速果腹的平民速食。早期冷蕎麥多盛於木蒸籠（盛蕎麥 / Mori-soba），後來江戶深川名店改用瀝水竹篩（ざる / Zaru）上桌並使用更濃郁的味醂醬汁，明治時代加上細海苔絲後便統稱為「竹簾蕎麥麵」。",
+        restaurants: [
+          {
+            name: "神田まつや（神田松屋）",
+            area: "東京・神田須田町",
+            note: "1884 年創業，古色古香的木造建築被列為「東京都選定歷史建造物」，職人每日手打蕎麥麵是文豪池波正太郎最愛。"
+          },
+          {
+            name: "かんだやぶそば（神田藪蕎麥）",
+            area: "東京・神田淡路町",
+            note: "1880 年創業，江戶蕎麥御三家「藪」派代表名門，帶有淡綠光澤的清香麵條與特色唱名點餐聲極具下町風情。"
+          }
+        ],
+        tip: "美味吃法：夾起一口麵輕沾三分之一醬汁大力吸吮入口；吃完後記得將熱呼呼的煮麵水（蕎麥湯）倒入剩餘醬汁中飲用。"
+      },
+      {
+        id: 9,
+        imgHint: "圓形炭火鐵網上的燒肉與洋蔥青椒",
+        category: "grill",
+        categoryLabel: "燒烤、炸物與鍋物",
+        jpName: "焼肉 (Yakiniku)",
+        title: "日式炭火燒肉",
+        desc: "在桌面炭火烤網上現烤油脂分布均勻的和牛、牛舌與豬五花，搭配洋蔥圈與青椒等時蔬，肉片在高溫下滋滋作響、香氣四溢。",
+        history: "日本在明治維新前曾實施長達千年的肉食禁令，直到二戰結束後，1946 年大阪「食道園」與東京新宿「明月館」將朝鮮半島烤肉結合日本人口味，發展出由客人親自用鐵網燒烤、依牛肉部位沾取醬油基底特製醬汁的吃法。1950 年代起這類店家獨立改稱為「焼肉（Yakiniku）」，並率先引進無煙烤爐與精細和牛分切技術。",
+        restaurants: [
+          {
+            name: "食道園 宗右衛門町本店",
+            area: "大阪・道頓堀／宗右衛門町",
+            note: "1946 年於大阪千日前起家，公認日式燒肉鼻祖！首創「烤肉沾醬（つけダレ）」吃法，更是世界首批引進無煙烤肉爐的元祖名店。"
+          },
+          {
+            name: "焼肉ジャンボ（Yakiniku Jumbo）",
+            area: "東京・篠崎／本鄉／白金",
+            note: "東京和牛燒肉的殿堂級名店，將和牛細分為超過 20 種部位，以祖母傳承的秘製醬汁搭配薄切沙朗「野原燒」享譽海內外。"
+          }
+        ],
+        tip: "美味吃法：牛舌建議擠上新鮮檸檬汁配鹽蔥，油脂豐富的和牛五花或沙朗則適合沾甜鹹燒肉醬配白飯享用。"
+      },
+      {
+        id: 10,
+        imgHint: "白碗豚骨拉麵與後方一盤炒飯",
+        category: "main",
+        categoryLabel: "主食與麵類",
+        jpName: "豚骨ラーメン＆チャーハン",
+        title: "豚骨拉麵與炒飯",
+        desc: "源自九州的濃郁乳白色豚骨高湯，搭配細直麵、軟嫩叉燒、溏心蛋、青蔥與辛子高菜，再配上一盤鍋氣十足的日式炒飯，是最滿足的經典組合。",
+        history: "很多人以為豚骨拉麵發源於博多，其實它的故鄉是福岡「久留米」！1937 年久留米屋台「南京千両」首創豬骨湯頭拉麵（當時還是清湯），直到 1947 年屋台「三九」老闆不慎將湯頭大火煮沸乳化，意外誕生香濃的白濁豚骨湯並傳入博多魚市場（發展出極細麵與「替玉」加麵文化）。而「拉麵配半炒飯」的飽足吃法則是昭和時期由東京神保町中華料理店發揚光大。",
+        restaurants: [
+          {
+            name: "大砲拉麵（大砲ラーメン）本店",
+            area: "福岡縣・久留米",
+            note: "1953 年創立，堅守久留米傳統「老湯持續加添熬煮」技法，招牌「昔拉麵」撒上酥脆炸豬油塊，重現最初屋台的懷舊豚骨香。"
+          },
+          {
+            name: "博多一双 博多駅東本店",
+            area: "福岡縣・博多",
+            note: "福岡在地人激推的「泡系豚骨」代表，長時間大火熬煮讓湯面浮著如卡布奇諾般的細緻脂泡，濃烈厚實且極富層次。"
+          }
+        ],
+        tip: "美味吃法：先品嚐原味豚骨湯頭的醇厚，吃到一半時加入辛子高菜（辣酸菜）與現壓生蒜泥，瞬間變換微辣風味。"
+      },
+      {
+        id: 11,
+        imgHint: "黑鍋內滿滿的福袋、蘿蔔、蛋關東煮",
+        category: "grill",
+        categoryLabel: "燒烤、炸物與鍋物",
+        jpName: "おでん (Oden)",
+        title: "日式關東煮",
+        desc: "日本秋冬暖心國民料理！以昆布與柴魚熬煮的高湯，慢火燉煮白蘿蔔、水煮蛋、蒟蒻、竹輪、魚板、半片與福袋年糕等豐富食材。",
+        history: "關東煮的前身是室町時代的「豆腐田樂（Dengaku）」——將豆腐串起塗抹味噌烘烤；江戶人為方便稱呼，在田字前加上敬語「御（お）」，簡稱「おでん（Oden）」。後來關東地區流行改用濃口醬油與柴魚高湯燉煮食材；1923 年關東大地震後，關東廚師移居關西，才將這道鍋物帶到關西並定名為「關東煮（関東煮）」。",
+        restaurants: [
+          {
+            name: "たこ梅（Taco梅）本店",
+            area: "大阪・道頓堀",
+            note: "1844 年（弘化元年）創業，公認日本現存最古老的關東煮老店！逾 180 年的老湯頭與章魚甘露煮甚至曾被寫進知名小說《夫婦善哉》。"
+          },
+          {
+            name: "日本橋 お多幸本店",
+            area: "東京・日本橋",
+            note: "1923～1924 年創業的老東京代表名店，以深琥珀色關東風醬油高湯熬出極度入味的白蘿蔔，以及名物「豆皮豆腐飯（とうめし）」聞名。"
+          }
+        ],
+        tip: "美味吃法：在吸飽高湯的白蘿蔔或水煮蛋上，抹上一點微嗆的「黃芥末（からし）」能讓鮮甜度瞬間升級。"
+      },
+      {
+        id: 12,
+        imgHint: "手拿著粉紅與棕色紙捲裝的可麗餅",
+        category: "dessert",
+        categoryLabel: "和菓子與甜點",
+        jpName: "クレープ (Japanese Crepe)",
+        title: "日式可麗餅",
+        desc: "有別於法式盤餐軟餅或台式脆餅，日本流行將軟嫩餅皮捲成甜筒狀手持享用，內部擠滿細緻鮮奶油，並以草莓、巧克力與杏仁片華麗點綴。",
+        history: "可麗餅原是法國布列塔尼需用刀叉享用的樸素煎餅，直到 1976～1977 年在東京原宿竹下通，「Marion Crepes」等先驅店家大膽將餅皮捲成圓錐形紙筒，並塞入大量打發鮮奶油、水果與冰淇淋，成功打造出能在街頭「邊走邊吃（食べ歩き）」的日式原宿風可麗餅，成為全球知名的青春甜點文化。",
+        restaurants: [
+          {
+            name: "MARION CREPES（マリオンクレープ）原宿竹下通店",
+            area: "東京・原宿竹下通",
+            note: "1976 年創業的原宿可麗餅鼻祖，擁有多達 70 種以上甜鹹口味，歷經近半世紀仍是竹下通排隊地標。"
+          },
+          {
+            name: "gelato pique cafe（本圖同款店家！）",
+            area: "東京・表參道Hills／池袋及日本各地",
+            note: "由人氣居家服品牌跨界開設的法式可麗餅名店，講究使用法國產頂級發酵奶油製作餅皮，外酥內 Q 深受大人喜愛。"
+          }
+        ],
+        tip: "美味吃法：原宿與表參道一帶最具代表性的散步甜點，建議拿到手後趁餅皮微溫與奶油冰涼的對比口感時立刻品嚐。"
+      },
+      {
+        id: 13,
+        imgHint: "滿滿鮭魚鮪魚鮮蝦握壽司與花壽司",
+        category: "main",
+        categoryLabel: "主食與麵類",
+        jpName: "寿司 (Sushi)",
+        title: "綜合壽司拼盤",
+        desc: "集結日本料理精髓的代表作！包含新鮮鮭魚、鮪魚、鮮蝦等生魚片「握壽司」，以及包裹酪梨、蟹肉棒、小黃瓜與魚卵的「海苔壽司捲」與「花壽司」。",
+        history: "壽司最初起源於以鹽和米飯發酵保存魚肉的「熟壽司（如滋賀縣傳統鮒壽司）」，需耗時數月發酵。直到江戶時代末期的 1824 年，江戶兩國的料理職人「華屋與兵衛」利用東京灣現撈漁獲，搭配快速調成的紅醋飯直接用手捏製出「江戶前握壽司」，以路邊立食攤位販售爆紅，從古代的江戶速食一路演變為今日享譽世界的頂級料理。",
+        restaurants: [
+          {
+            name: "銀座 久兵衛 銀座本店",
+            area: "東京・銀座",
+            note: "1935 年創業，有「壽司屋之王」美譽，更是現代「軍艦卷（海膽、鮭魚卵壽司）」的發明者，國內外政商名流與文人皆為座上賓。"
+          },
+          {
+            name: "數寄屋橋 次郎（すきやばし次郎）",
+            area: "東京・銀座",
+            note: "由紀錄片《壽司之神》主角小野二郎坐鎮的傳奇名店，將江戶前握壽司的醋飯溫度、刀工與職人精神推向極致。"
+          }
+        ],
+        tip: "美味吃法：吃握壽司時建議將「魚料那面」輕沾少許醬油，避免醋飯吸過多醬油而散開，搭配薑片可清潔味蕾。"
+      }
+    ];
+
+    const foodGrid = document.getElementById("foodGrid");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const modal = document.getElementById("foodModal");
+    const modalClose = document.getElementById("modalClose");
+    const progressCount = document.getElementById("progressCount");
+    const exportBtn = document.getElementById("exportBtn");
+
+    if (window.IS_EXPORTED) {
+      const bar = document.getElementById("setupBar");
+      if (bar) bar.remove();
+    }
+
+    function updateProgress() {
+      if (progressCount) {
+        const count = foods.filter(f => Boolean(window.EMBEDDED_IMAGES[f.id])).length;
+        progressCount.textContent = count;
+      }
+    }
+
+    function loadImageFile(file, foodId) {
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        window.EMBEDDED_IMAGES[foodId] = e.target.result;
+        updateProgress();
+        const activeFilter = document.querySelector(".filter-btn.active").dataset.filter;
+        renderCards(activeFilter);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderCards(filter = "all") {
+      foodGrid.innerHTML = "";
+      const filtered = filter === "all" ? foods : foods.filter(f => f.category === filter);
+
+      filtered.forEach(food => {
+        const imgSrc = window.EMBEDDED_IMAGES[food.id] || "";
+        const card = document.createElement("article");
+        card.className = "food-card";
+
+        let imgAreaHtml = "";
+        if (imgSrc) {
+          imgAreaHtml = `
+            <img src="${imgSrc}" alt="${food.title}">
+            ${!window.IS_EXPORTED ? `<button type="button" class="change-img-btn">🔄 更換圖片</button>` : ""}
+          `;
+        } else {
+          imgAreaHtml = `
+            <div class="upload-placeholder">
+              <div class="upload-icon">📷</div>
+              <div>點此或拖曳放入圖片</div>
+              <div class="upload-hint">對應圖：${food.imgHint}</div>
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            ${imgAreaHtml}
+            <span class="category-badge">${food.categoryLabel}</span>
+            <input type="file" accept="image/*" class="file-input" style="display:none">
+          </div>
+          <div class="card-body">
+            <span class="jp-name">${food.jpName}</span>
+            <h2 class="card-title">${food.title}</h2>
+            <p class="card-desc">${food.desc}</p>
+            <div class="card-footer-meta">
+              <span class="card-shop-preview">收錄 ${food.restaurants.length} 間代表名店</span>
+              <span class="card-more">歷史與名店 &rarr;</span>
+            </div>
+          </div>
+        `;
+
+        const fileInput = card.querySelector(".file-input");
+        const placeholder = card.querySelector(".upload-placeholder");
+        const changeBtn = card.querySelector(".change-img-btn");
+
+        if (placeholder) {
+          placeholder.addEventListener("click", (e) => {
+            e.stopPropagation();
+            fileInput.click();
+          });
+        }
+        if (changeBtn) {
+          changeBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            fileInput.click();
+          });
+        }
+
+        fileInput.addEventListener("change", (e) => {
+          if (e.target.files[0]) loadImageFile(e.target.files[0], food.id);
+        });
+
+        if (!window.IS_EXPORTED) {
+          card.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            card.classList.add("drag-over");
+          });
+          card.addEventListener("dragleave", () => card.classList.remove("drag-over"));
+          card.addEventListener("drop", (e) => {
+            e.preventDefault();
+            card.classList.remove("drag-over");
+            if (e.dataTransfer.files[0]) loadImageFile(e.dataTransfer.files[0], food.id);
+          });
+        }
+
+        card.addEventListener("click", () => openModal(food));
+        foodGrid.appendChild(card);
+      });
+    }
+
+    function openModal(food) {
+      const imgSrc = window.EMBEDDED_IMAGES[food.id] || "";
+      const modalImg = document.getElementById("modalImg");
+      if (imgSrc) {
+        modalImg.src = imgSrc;
+        modalImg.style.display = "block";
+      } else {
+        modalImg.style.display = "none";
+      }
+      modalImg.alt = food.title;
+      document.getElementById("modalJp").textContent = food.jpName;
+      document.getElementById("modalTitle").textContent = food.title;
+      document.getElementById("modalDesc").textContent = food.desc;
+      document.getElementById("modalHistory").textContent = food.history;
+      document.getElementById("modalTip").textContent = food.tip;
+
+      const listEl = document.getElementById("modalRestaurants");
+      listEl.innerHTML = food.restaurants.map(r => `
+        <li class="restaurant-item">
+          <div class="restaurant-header">
+            <span class="restaurant-name">${r.name}</span>
+            <span class="restaurant-area">📍 ${r.area}</span>
+          </div>
+          <div class="restaurant-note">${r.note}</div>
+        </li>
+      `).join("");
+
+      document.querySelector(".modal-scroll").scrollTop = 0;
+      modal.classList.add("open");
+    }
+
+    modalClose.addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("open");
+    });
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderCards(btn.dataset.filter);
+      });
+    });
+
+    if (exportBtn) {
+      exportBtn.addEventListener("click", () => {
+        const count = foods.filter(f => Boolean(window.EMBEDDED_IMAGES[f.id])).length;
+        if (count < 13 && !confirm(`目前您放入了 ${count} / 13 張圖片，確定要直接打包下載嗎？`)) {
+          return;
+        }
+        const clone = document.documentElement.cloneNode(true);
+        const cloneBar = clone.querySelector("#setupBar");
+        if (cloneBar) cloneBar.remove();
+        const cloneGrid = clone.querySelector("#foodGrid");
+        if (cloneGrid) cloneGrid.innerHTML = "";
+        const cloneModal = clone.querySelector("#foodModal");
+        if (cloneModal) cloneModal.classList.remove("open");
+
+        const dataScript = clone.querySelector("#embedded-images-script");
+        dataScript.textContent = `\n    window.IS_EXPORTED = true;\n    window.EMBEDDED_IMAGES = ${JSON.stringify(window.EMBEDDED_IMAGES)};\n  `;
+
+        const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = "index.html";
+        link.click();
+        URL.revokeObjectURL(link.href);
+      });
+    }
+
+    updateProgress();
+    renderCards();
+  </script>
+</body>
+</html>
